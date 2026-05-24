@@ -4,17 +4,22 @@ pipeline {
     stages {
         stage('Clone') {
             steps {
-                git branch :'main' , url : 
+                git branch :'main' , url : 'https://github.com/PrekshaPS04/jenkins.git'
             }
         }
-        stage('Test') {
+        stage('Install') {
             steps {
-                echo 'Testing..'
+                bat 'npm install'
             }
         }
-        stage('Deploy') {
+        stage('App Running') {
             steps {
-                echo 'Deploying....'
+                bat 'node app.js'
+            }
+        }
+        stage('Testing') {
+            steps {
+                bat 'node test.js'
             }
         }
     }

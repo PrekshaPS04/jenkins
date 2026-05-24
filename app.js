@@ -5,4 +5,4 @@ function add(a,b) {
 console.log("App Running..");
 console.log("Addition: ",add(2,3));
 
-mdule.exports = add;
+module.exports = add;
